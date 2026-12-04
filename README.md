@@ -16,7 +16,7 @@ Welcome to my personal portfolio. I am an IT Systems Specialist and Computer Eng
 | Video Compressor | Target-size video compression using FFmpeg |
 | Video and Image Compressor | Batch media compression using FFmpeg, ImageMagick, and CaesiumCLT |
 | MediaMorph | Offline batch audio and video conversion, audio extraction, and audio-to-video visualization using FFmpeg |
-| MediaForge 2.3.0 | Unified successor to Video and Image Compressor and MediaMorph, with individual compression targets, size savings, H.265, resizable queues and an optional updater |
+| MediaForge 2.5.1 | Unified successor to Video and Image Compressor and MediaMorph, now with five modes, AV1 compression, raster and icon conversion, SVG tracing with live preview and optional updates |
 | Pumpkin's Spy | Discord integrations for game giveaways, content scanning, Twitch Drops tag estimates, Ragnarok event reminders, and Steam wishlist discount alerts |
 | Steam Wishlist Notifier | Daily 5 AM PHT discount alerts and on-demand wishlist sale reports, with persistent delivery history and text-file overflow handling |
 | Minutes of Meeting Tool | Incident documentation and meeting minutes utility |
