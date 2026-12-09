@@ -10,6 +10,7 @@ Welcome to my personal portfolio. I am an IT Systems Specialist and Computer Eng
 
 | Project | Description |
 | --- | --- |
+| [Directory Desk](directory-desk.html) | Windows desktop utility for CSV-based Active Directory onboarding, account validation, and disabled-account reporting |
 | Cortex | Windows endpoint diagnostics and reporting utility |
 | Windows First Aid | First-line maintenance and repair utility using built-in Windows tools |
 | CPUWatch | PowerShell-based process and CPU monitoring utility |
@@ -22,7 +23,7 @@ Welcome to my personal portfolio. I am an IT Systems Specialist and Computer Eng
 | Minutes of Meeting Tool | Incident documentation and meeting minutes utility |
 | Invoice & Timecard Tool | Browser and Windows desktop editions with client management, calendar dates, automatic totals, and PNG/PDF export |
 | IT Tools Directory | Organized internal IT resource directory |
-| Homelabs | Oracle Cloud container hosting and a previous Windows home server |
+| Homelabs | [Active Directory on VirtualBox](active-directory-homelab.html), Oracle Cloud container hosting, and a previous Windows home server |
 
 ## About my projects
 

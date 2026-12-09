@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Directory Desk is a PowerShell and WPF desktop utility for CSV-based onboarding in on-premises Active Directory.">
+  <title>Directory Desk - James Felix De Luna</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="mark">JD.</span> James Felix De Luna</a>
+      <div class="nav-links"><a href="index.html#projects">Projects</a><a href="index.html#homelab">Homelab</a><a href="arsenal.html">Arsenal</a><a href="about.html">About</a></div>
+    </nav>
+  </header>
+  <main class="wrap case-study" id="main">
+    <a class="back-link" href="index.html#projects">All projects</a>
+    <div class="project-hero">
+      <div>
+        <p class="eyebrow">DESKTOP APPLICATION / IDENTITY ADMINISTRATION</p>
+        <h1>Directory Desk</h1>
+        <p class="lead">I built this Windows desktop tool to make bulk onboarding in on-premises Active Directory easier to review. It brings CSV import, account validation, and provisioning into one interface and uses the signed-in operator’s Windows credentials.</p>
+        <div class="tags"><span>Windows PowerShell 5.1</span><span>WPF</span><span>Active Directory</span><span>RSAT</span><span>Inno Setup</span></div>
+        <a class="project-link" href="https://github.com/Whitepumpkin24/Directory-Desk">View source on GitHub</a>
+      </div>
+      <div class="project-facts">
+        <div><strong>Windows 10 / 11</strong><span>Windows PowerShell desktop application</span></div>
+        <div><strong>CSV onboarding</strong><span>Editable preview and per-user OU assignment</span></div>
+        <div><strong>Version 1.0.1</strong><span>Per-user Inno Setup installer</span></div>
+      </div>
+    </div>
+
+    <section class="case-section" aria-labelledby="workflow">
+      <h2 id="workflow">From CSV to reviewed account creation</h2>
+      <p class="sub">The app uses the RSAT Active Directory PowerShell module and requires connectivity to the domain controller and delegated permissions for the target organizational units (OUs).</p>
+      <ol class="experience-list">
+        <li>Import a CSV, edit rows in the preview, and set a default OU or assign one per user.</li>
+        <li>Generate missing usernames with available randomized numeric suffixes. Validate the inputs, target OUs, duplicates within the batch, and existing directory accounts.</li>
+        <li>Check the rows to create and review the plan grouped by OU before confirming. The app checks create-user permissions for the selected target OUs.</li>
+        <li>Review the result for each row, retrieve temporary passwords for the current batch, and export results or a CSV audit of the run.</li>
+      </ol>
+      <figure class="project-screenshot wide-screenshot">
+        <a href="assets/images/onboarding-workflow.png" target="_blank" rel="noopener"><img src="assets/images/onboarding-workflow.png" width="1440" height="748" alt="Onboarding workflow from preparing the CSV and validating accounts through reviewing the batch, creating users, and exporting results" loading="lazy"></a>
+        <figcaption>Onboarding workflow. Select to enlarge.</figcaption>
+      </figure>
+      <div class="feature-grid">
+        <article class="card">
+          <h3>Account setup and audit</h3>
+          <p>Directory Desk creates each account in a disabled state, sets a temporary password, and requires a password change at first sign-in. It enables the account only if requested and reports incomplete setup by row. The temporary password list clears when a new CSV loads successfully or the preview is cleared. Audit exports record outcomes and exclude passwords.</p>
+        </article>
+        <article class="card">
+          <h3>Disabled account reporting</h3>
+          <p>Operators can review existing disabled accounts, narrow the list by OU or container, and export the displayed records to CSV.</p>
+        </article>
+      </div>
+      <figure class="project-screenshot wide-screenshot">
+        <a href="assets/images/disabled-accounts-workflow.png" target="_blank" rel="noopener"><img src="assets/images/disabled-accounts-workflow.png" width="1440" height="450" alt="Disabled accounts workflow showing how to open the report, filter by OU or container, and export the displayed users" loading="lazy"></a>
+        <figcaption>Disabled accounts reporting workflow. Select to enlarge.</figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section" aria-labelledby="demo">
+      <h2 id="demo">Demo in my Active Directory lab</h2>
+      <p class="sub">These captures show Directory Desk using sample accounts from a Windows 10 Enterprise VM joined to my Windows Server 2022 domain.</p>
+      <a class="project-link" href="active-directory-homelab.html">Explore the Active Directory Homelab</a>
+      <div class="feature-grid">
+        <figure class="project-screenshot">
+          <a href="assets/images/directorydesk1.png" target="_blank" rel="noopener"><img src="assets/images/directorydesk1.png" width="1915" height="1042" alt="Directory Desk preview with three validated rows and per-user target OUs" loading="lazy"></a>
+          <figcaption>Validated batch with individual target OUs.</figcaption>
+        </figure>
+        <figure class="project-screenshot">
+          <a href="assets/images/directorydesk2.png" target="_blank" rel="noopener"><img src="assets/images/directorydesk2.png" width="1915" height="1029" alt="Directory Desk preview showing generated usernames and a default OU" loading="lazy"></a>
+          <figcaption>Generated usernames and a shared default OU.</figcaption>
+        </figure>
+        <figure class="project-screenshot">
+          <a href="assets/images/directorydesk3.png" target="_blank" rel="noopener"><img src="assets/images/directorydesk3.png" width="1911" height="1027" alt="Directory Desk review dialog grouping three selected accounts by target OU" loading="lazy"></a>
+          <figcaption>Confirmation dialog before the app creates the selected accounts.</figcaption>
+        </figure>
+        <figure class="project-screenshot">
+          <a href="assets/images/directorydesk4.png" target="_blank" rel="noopener"><img src="assets/images/directorydesk4.png" width="1912" height="1031" alt="Directory Desk temporary password window beside the newly created demo users in Active Directory Users and Computers" loading="lazy"></a>
+          <figcaption>New lab users in Active Directory Users and Computers, alongside the batch password window.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>James Felix De Luna &middot; Personal Projects &amp; Homelab</span><a href="index.html#projects">All projects</a></div></footer>
+</body>
+</html>
