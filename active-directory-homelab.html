@@ -22,8 +22,8 @@
       <div>
         <p class="eyebrow">HOMELAB / WINDOWS INFRASTRUCTURE</p>
         <h1>Active Directory Homelab</h1>
-        <p class="lead">I built a Windows domain in VirtualBox to practice domain joins, Group Policy, and network administration. A Windows Server 2022 VM provides directory and DNS services and routes internet traffic for a Windows 10 Enterprise client.</p>
-        <div class="tags"><span>VirtualBox</span><span>Windows Server 2022</span><span>Active Directory DS</span><span>Group Policy</span><span>DNS</span><span>RRAS</span></div>
+        <p class="lead">I built a Windows domain in VirtualBox to practice domain joins, Group Policy, and network administration. A Windows Server 2022 VM provides directory services, DNS, and DHCP and routes outbound traffic for the Windows 10 lab clients.</p>
+        <div class="tags"><span>VirtualBox</span><span>Windows Server 2022</span><span>Active Directory DS</span><span>Group Policy</span><span>DNS</span><span>DHCP</span><span>RRAS</span></div>
       </div>
       <div class="project-facts">
         <div><strong>homelab.test</strong><span>Active Directory domain</span></div>
@@ -34,29 +34,38 @@
 
     <section class="case-section" aria-labelledby="architecture">
       <h2 id="architecture">An isolated lab with internet access</h2>
-      <p class="sub">I put the server and client on the same VirtualBox Internal Network, AD-Lab. The client uses that network for domain traffic, DNS, and access to its default gateway. The server has a second adapter in VirtualBox NAT mode. I configured Routing and Remote Access Service (RRAS) on the server to route and NAT outbound client traffic through that adapter.</p>
-      <div class="diagram" role="img" aria-label="Network topology from top to bottom. The Internet connects through VirtualBox NAT on server Adapter 2. Windows Server 2022 provides Active Directory, DNS, and RRAS. Server Adapter 1 connects to the isolated AD-Lab Internal Network and the domain-joined Windows 10 Enterprise client. The client uses the server for DNS and as its default gateway.">
+      <p class="sub">I put the server and Windows 10 clients on the same VirtualBox Internal Network, AD-Lab. The clients use that network to request DHCP leases, reach the lab's DNS server, and access their default gateway. The server has a second adapter in VirtualBox NAT mode. I configured Routing and Remote Access Service (RRAS) on the server to route and NAT outbound client traffic through that adapter.</p>
+      <div class="diagram" role="img" aria-label="Network topology from top to bottom. The Internet connects through VirtualBox NAT on server Adapter 2. Windows Server 2022 provides Active Directory, DNS, DHCP, and RRAS. Server Adapter 1 connects to two Windows 10 clients through the isolated AD-Lab Internal Network. The clients receive IPv4 addresses through DHCP.">
         <div class="diagram-label">VIRTUALBOX NETWORK TOPOLOGY</div>
         <div class="node cloud">Internet</div>
         <div class="connector"></div>
         <div class="node cloud">VirtualBox NAT<br><small>Server Adapter 2 &middot; Internet uplink</small></div>
         <div class="connector"></div>
-        <div class="node host">Windows Server 2022<br><small>Domain controller &middot; AD DS, DNS, RRAS/NAT</small></div>
+        <div class="node host">Windows Server 2022<br><small>Domain controller &middot; AD DS, DNS, DHCP, RRAS/NAT</small></div>
         <div class="connector"></div>
         <div class="node container">AD-Lab Internal Network<br><small>Server Adapter 1 &middot; Isolated lab segment</small></div>
         <div class="connector"></div>
-        <div class="node">Windows 10 Enterprise client<br><small>Domain-joined &middot; Server provides DNS and gateway</small></div>
+        <div class="node">Windows 10 lab clients<br><small>Two DHCP clients on AD-Lab</small></div>
       </div>
       <div class="feature-grid">
         <article class="card">
           <h3>Windows Server 2022</h3>
-          <p>Adapter 1 has a static address on the lab subnet. The server hosts Active Directory Domain Services and DNS, and uses the loopback address for its own DNS lookups. Adapter 2 provides the NAT uplink.</p>
+          <p>Adapter 1 has a static address on the lab subnet. The server hosts Active Directory Domain Services, DNS, and an IPv4 DHCP scope for AD-Lab. It uses the loopback address for its own DNS lookups. Adapter 2 provides the NAT uplink.</p>
         </article>
         <article class="card">
           <h3>Windows 10 Enterprise</h3>
-          <p>The domain-joined client has a static address on the same subnet and one internal adapter. Its DNS server and default gateway both point to the server's internal address.</p>
+          <p>The domain-joined client uses one internal adapter and receives its IPv4 address automatically from the AD-Lab DHCP scope. Its DNS server and default gateway both point to the server's internal address.</p>
         </article>
       </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="dhcp">
+      <h2 id="dhcp">DHCP scope and client leases</h2>
+      <p class="sub">I configured an IPv4 scope for AD-Lab with an eight-day lease duration and verified that the Windows Server DHCP console showed active leases for two Windows 10 clients.</p>
+      <figure class="project-screenshot wide-screenshot">
+        <a href="assets/images/windowsserver7.png" target="_blank" rel="noopener"><img src="assets/images/windowsserver7.png" width="1910" height="1033" alt="Windows Server DHCP console showing the AD-Lab IPv4 scope and two client leases with IP and subnet values redacted" loading="lazy"></a>
+        <figcaption>AD-Lab scope configuration and two active DHCP leases. Select to enlarge.</figcaption>
+      </figure>
     </section>
 
     <section class="case-section" aria-labelledby="directory">

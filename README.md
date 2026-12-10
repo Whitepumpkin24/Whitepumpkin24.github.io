@@ -23,7 +23,7 @@ Welcome to my personal portfolio. I am an IT Systems Specialist and Computer Eng
 | Minutes of Meeting Tool | Incident documentation and meeting minutes utility |
 | Invoice & Timecard Tool | Browser and Windows desktop editions with client management, calendar dates, automatic totals, and PNG/PDF export |
 | IT Tools Directory | Organized internal IT resource directory |
-| Homelabs | [Active Directory on VirtualBox](active-directory-homelab.html), Oracle Cloud container hosting, and a previous Windows home server |
+| Homelabs | [Active Directory and DHCP on VirtualBox](active-directory-homelab.html), Oracle Cloud container hosting, and a previous Windows home server |
 
 ## About my projects
 
